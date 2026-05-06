@@ -3,35 +3,455 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Valer Tecnologia LTDA is a Brazilian technology company building mobile apps and digital products."
+  />
   <title>Valer Tecnologia LTDA</title>
+  <style>
+    :root {
+      --bg: #f4efe7;
+      --surface: rgba(255, 252, 247, 0.82);
+      --surface-strong: #fffaf2;
+      --text: #1f1a17;
+      --muted: #665c55;
+      --accent: #c9632f;
+      --accent-dark: #8e3f17;
+      --border: rgba(31, 26, 23, 0.1);
+      --shadow: 0 24px 70px rgba(66, 40, 24, 0.12);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --content-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(201, 99, 47, 0.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(164, 120, 86, 0.14), transparent 24%),
+        linear-gradient(180deg, #f7f2ea 0%, var(--bg) 48%, #efe7dc 100%);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page-shell {
+      width: min(calc(100% - 32px), var(--content-width));
+      margin: 24px auto;
+      padding: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 36px;
+      background: rgba(255, 250, 242, 0.58);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .brand-mark {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #f0b27c);
+      box-shadow: 0 0 0 8px rgba(201, 99, 47, 0.12);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .panel {
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+    }
+
+    .hero-copy {
+      padding: 40px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(201, 99, 47, 0.1);
+      color: var(--accent-dark);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      line-height: 1.05;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      max-width: 9ch;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      margin-bottom: 12px;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.75;
+    }
+
+    .hero-copy p {
+      max-width: 58ch;
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      transform: translateY(-1px);
+    }
+
+    .button-primary {
+      background: var(--accent);
+      color: #fff7f1;
+      box-shadow: 0 16px 30px rgba(201, 99, 47, 0.24);
+    }
+
+    .button-secondary {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.55);
+      color: var(--text);
+    }
+
+    .summary-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.76), rgba(255, 245, 235, 0.92)),
+        var(--surface-strong);
+    }
+
+    .summary-card dl {
+      margin: 0;
+      display: grid;
+      gap: 18px;
+    }
+
+    .summary-card dt {
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .summary-card dd {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .app-card {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .app-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.25rem;
+    }
+
+    .app-card p {
+      font-size: 0.96rem;
+    }
+
+    .stack {
+      display: grid;
+      gap: 24px;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .info-item {
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.56);
+    }
+
+    .info-label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .support-mail {
+      color: var(--accent-dark);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .support-mail:hover,
+    .support-mail:focus-visible {
+      text-decoration: underline;
+    }
+
+    footer {
+      padding: 8px 6px 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .section-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        padding: 32px 28px;
+      }
+
+      h1 {
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        width: min(calc(100% - 20px), var(--content-width));
+        margin: 10px auto;
+        padding: 14px;
+        border-radius: 24px;
+      }
+
+      .topbar {
+        margin-bottom: 20px;
+      }
+
+      .panel,
+      .hero-copy {
+        padding: 22px;
+      }
+
+      .apps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
 <body>
-  <main style="max-width: 720px; margin: 60px auto; font-family: Arial, sans-serif; line-height: 1.6; padding: 0 20px;">
-    <h1>Valer Tecnologia LTDA</h1>
+  <main class="page-shell">
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Valer Tecnologia LTDA</span>
+      </div>
+    </div>
 
-    <p>
-      Valer Tecnologia LTDA is a Brazilian technology company focused on developing
-      mobile applications and digital products.
-    </p>
+    <section class="hero">
+      <article class="panel hero-copy">
+        <div class="eyebrow">Official company website</div>
+        <h1>Mobile apps built with clarity and care.</h1>
+        <p>
+          Valer Tecnologia LTDA is a Brazilian technology company focused on
+          creating mobile applications and digital products. This page serves as
+          the official public presence of the organization and the publisher
+          information hub for our apps.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#apps">View our apps</a>
+          <a class="button button-secondary" href="#contact">Contact support</a>
+        </div>
+      </article>
 
-    <h2>Our Apps</h2>
-    <ul>
-      <li>Truco Counter — available on the App Store</li>
-      <li>Buraco Counter — available on the App Store</li>
-      <li>GeoCloser — available on the App Store</li>
-      <li>Musical Brush — available on the App Store</li>
-    </ul>
+      <aside class="panel summary-card" aria-label="Company summary">
+        <div>
+          <h2>Organization details</h2>
+          <p>
+            Public information for users, partners, and platform verification.
+          </p>
+        </div>
+        <dl>
+          <div>
+            <dt>Legal entity</dt>
+            <dd>Valer Tecnologia LTDA</dd>
+          </div>
+          <div>
+            <dt>Country</dt>
+            <dd>Brazil</dd>
+          </div>
+          <div>
+            <dt>Focus</dt>
+            <dd>Mobile applications and digital products</dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
 
-    <h2>Contact</h2>
-    <p>
-      Email: rvaler93@gmail.com
-    </p>
+    <section class="section-grid">
+      <article class="panel" id="apps">
+        <h2>Our apps</h2>
+        <p>
+          We publish practical mobile experiences for everyday use, entertainment,
+          and creativity on the App Store.
+        </p>
+        <div class="apps-grid">
+          <article class="app-card">
+            <h3>Truco Counter</h3>
+            <p>Scorekeeping support for Truco matches.</p>
+          </article>
+          <article class="app-card">
+            <h3>Buraco Counter</h3>
+            <p>Simple score tracking for Buraco games.</p>
+          </article>
+          <article class="app-card">
+            <h3>GeoCloser</h3>
+            <p>A location-focused app designed for useful everyday interactions.</p>
+          </article>
+          <article class="app-card">
+            <h3>Musical Brush</h3>
+            <p>An interactive creative experience combining sound and drawing.</p>
+          </article>
+        </div>
+      </article>
 
-    <h2>Legal Entity</h2>
-    <p>
-      Legal entity name: Valer Tecnologia LTDA<br />
-      Country: Brazil
-    </p>
+      <div class="stack">
+        <section class="panel" id="contact">
+          <h2>Support & contact</h2>
+          <p>
+            For app support, business inquiries, or organization-related questions,
+            please reach out by email.
+          </p>
+          <div class="info-list">
+            <div class="info-item">
+              <span class="info-label">Email</span>
+              <a class="support-mail" href="mailto:rvaler93@gmail.com">rvaler93@gmail.com</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>About the company</h2>
+          <p>
+            Valer Tecnologia LTDA develops digital products with an emphasis on
+            usability, reliability, and straightforward user experiences.
+          </p>
+          <div class="info-list">
+            <div class="info-item">
+              <span class="info-label">Company name</span>
+              Valer Tecnologia LTDA
+            </div>
+            <div class="info-item">
+              <span class="info-label">Location</span>
+              Brazil
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <footer>
+      Valer Tecnologia LTDA. Official company and app publisher information.
+    </footer>
   </main>
 </body>
 </html>

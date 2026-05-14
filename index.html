@@ -3,455 +3,819 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta
-    name="description"
-    content="Valer Tecnologia LTDA is a Brazilian technology company building mobile apps and digital products."
-  />
-  <title>Valer Tecnologia LTDA</title>
+  <title>Valer Tecnologia — iOS Apps Made in Brazil</title>
+  <meta name="description" content="Valer Tecnologia LTDA creates iOS apps for games, productivity, and everyday use. Explore our published apps on the App Store." />
+  <meta property="og:title" content="Valer Tecnologia" />
+  <meta property="og:description" content="iOS apps crafted with care in Brazil." />
+  <link rel="canonical" href="https://valertecnologia.com.br" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
   <style>
+    /* ── Reset & tokens ─────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
     :root {
-      --bg: #f4efe7;
-      --surface: rgba(255, 252, 247, 0.82);
-      --surface-strong: #fffaf2;
-      --text: #1f1a17;
-      --muted: #665c55;
-      --accent: #c9632f;
-      --accent-dark: #8e3f17;
-      --border: rgba(31, 26, 23, 0.1);
-      --shadow: 0 24px 70px rgba(66, 40, 24, 0.12);
-      --radius-lg: 28px;
-      --radius-md: 18px;
-      --radius-sm: 12px;
-      --content-width: 1120px;
+      --bg:        #FFFDF7;
+      --text:      #1A1A2E;
+      --muted:     #5a5870;
+      --coral:     #FF6B6B;
+      --coral-dk:  #e04f4f;
+      --teal:      #4ECDC4;
+      --yellow:    #FFE66D;
+      --purple:    #A78BFA;
+      --card-bg:   #FFFFFF;
+      --card-bdr:  #F0EDE6;
+      --nav-h:     68px;
+      --max-w:     1120px;
+      --r-lg:      20px;
+      --r-md:      14px;
+      --r-sm:      10px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+      font-family: 'Inter', sans-serif;
       color: var(--text);
-      background:
-        radial-gradient(circle at top left, rgba(201, 99, 47, 0.18), transparent 28%),
-        radial-gradient(circle at top right, rgba(164, 120, 86, 0.14), transparent 24%),
-        linear-gradient(180deg, #f7f2ea 0%, var(--bg) 48%, #efe7dc 100%);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 60% 50% at 80% -10%, rgba(78,205,196,.18) 0%, transparent 60%),
+        radial-gradient(ellipse 55% 45% at -10% 30%, rgba(255,107,107,.14) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 50% 110%, rgba(167,139,250,.12) 0%, transparent 60%);
+      min-height: 100vh;
     }
 
-    a {
-      color: inherit;
-    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
 
-    .page-shell {
-      width: min(calc(100% - 32px), var(--content-width));
-      margin: 24px auto;
-      padding: 24px;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      border-radius: 36px;
-      background: rgba(255, 250, 242, 0.58);
-      backdrop-filter: blur(18px);
-      box-shadow: var(--shadow);
+    /* ── Nav ────────────────────────────────────────────── */
+    #nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      transition: background .25s, box-shadow .25s, backdrop-filter .25s;
     }
-
-    .topbar {
+    #nav.scrolled {
+      background: rgba(255,253,247,.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 rgba(0,0,0,.06);
+    }
+    .nav-inner {
+      width: min(calc(100% - 32px), var(--max-w));
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 32px;
     }
+    .nav-logo {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.35rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-logo-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--coral), var(--yellow));
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+    .nav-links a {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: .95rem;
+      color: var(--muted);
+      transition: color .15s, background .15s;
+    }
+    .nav-links a:hover { color: var(--text); background: rgba(0,0,0,.05); }
 
-    .brand {
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px; height: 40px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: var(--r-sm);
+    }
+    .hamburger span {
+      display: block;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: transform .25s, opacity .25s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: absolute;
+      top: var(--nav-h);
+      left: 0; right: 0;
+      background: rgba(255,253,247,.97);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--card-bdr);
+      padding: 16px 20px 20px;
+      list-style: none;
+      gap: 4px;
+    }
+    .mobile-menu.open { display: flex; flex-direction: column; }
+    .mobile-menu a {
+      display: block;
+      padding: 12px 16px;
+      border-radius: var(--r-md);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text);
+      transition: background .15s;
+    }
+    .mobile-menu a:hover { background: rgba(0,0,0,.05); }
+
+    /* ── Sections shared ────────────────────────────────── */
+    section { padding: 80px 0; }
+    .container {
+      width: min(calc(100% - 32px), var(--max-w));
+      margin: 0 auto;
+    }
+    .section-label {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      font-size: 0.95rem;
-      letter-spacing: 0.08em;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: .85rem;
+      letter-spacing: .06em;
       text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .section-heading {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1.05rem;
       color: var(--muted);
+      line-height: 1.7;
+      max-width: 56ch;
     }
 
-    .brand-mark {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), #f0b27c);
-      box-shadow: 0 0 0 8px rgba(201, 99, 47, 0.12);
+    /* ── Hero ───────────────────────────────────────────── */
+    #hero {
+      padding: 60px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-icons {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .hero-bg-icons span {
+      position: absolute;
+      font-size: 2.5rem;
+      opacity: .15;
+      animation: float 6s ease-in-out infinite;
+    }
+    .hero-bg-icons span:nth-child(1)  { top: 8%;  left: 6%;  animation-delay: 0s;   font-size: 3rem; }
+    .hero-bg-icons span:nth-child(2)  { top: 20%; right: 8%; animation-delay: 1.2s; font-size: 2rem; }
+    .hero-bg-icons span:nth-child(3)  { top: 55%; left: 3%;  animation-delay: 2.1s; font-size: 2.2rem; }
+    .hero-bg-icons span:nth-child(4)  { bottom: 15%; right: 5%; animation-delay: .6s; font-size: 2.8rem; }
+    .hero-bg-icons span:nth-child(5)  { top: 70%; left: 55%; animation-delay: 1.8s; font-size: 1.8rem; }
+    .hero-bg-icons span:nth-child(6)  { top: 35%; left: 42%; animation-delay: 3s;   font-size: 2rem; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-14px); }
     }
 
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
-      gap: 24px;
+    .hero-content {
+      position: relative;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(255,107,107,.1);
+      color: var(--coral-dk);
+      font-weight: 700;
+      font-size: .9rem;
       margin-bottom: 24px;
     }
-
-    .panel {
-      padding: 28px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      background: var(--surface);
+    .hero-eyebrow::before { content: '🇧🇷'; }
+    .hero-h1 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      line-height: 1.05;
+      letter-spacing: -.03em;
+      margin-bottom: 20px;
     }
-
-    .hero-copy {
-      padding: 40px;
+    .hero-h1 .highlight {
+      background: linear-gradient(135deg, var(--coral), #ff9a6c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
-
-    .eyebrow {
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 52ch;
+      margin: 0 auto 36px;
+    }
+    .hero-cta {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 20px;
-      padding: 10px 14px;
+      padding: 16px 32px;
       border-radius: 999px;
-      background: rgba(201, 99, 47, 0.1);
-      color: var(--accent-dark);
-      font-size: 0.88rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
+      background: var(--text);
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      transition: transform .18s, box-shadow .18s;
+      box-shadow: 0 8px 30px rgba(26,26,46,.25);
     }
-
-    h1,
-    h2,
-    h3 {
-      margin: 0;
-      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
-      line-height: 1.05;
+    .hero-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 40px rgba(26,26,46,.32);
     }
+    .hero-cta svg { transition: transform .18s; }
+    .hero-cta:hover svg { transform: translateY(3px); }
 
-    h1 {
-      font-size: clamp(2.8rem, 6vw, 5rem);
-      max-width: 9ch;
-      margin-bottom: 18px;
-    }
-
-    h2 {
-      font-size: clamp(1.8rem, 3vw, 2.6rem);
-      margin-bottom: 12px;
-    }
-
-    p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 1.02rem;
-      line-height: 1.75;
-    }
-
-    .hero-copy p {
-      max-width: 58ch;
-      font-size: 1.08rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 28px;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 0 18px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: 600;
-      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
-    }
-
-    .button:hover,
-    .button:focus-visible {
-      transform: translateY(-1px);
-    }
-
-    .button-primary {
-      background: var(--accent);
-      color: #fff7f1;
-      box-shadow: 0 16px 30px rgba(201, 99, 47, 0.24);
-    }
-
-    .button-secondary {
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.55);
-      color: var(--text);
-    }
-
-    .summary-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 24px;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.76), rgba(255, 245, 235, 0.92)),
-        var(--surface-strong);
-    }
-
-    .summary-card dl {
-      margin: 0;
+    /* ── About ──────────────────────────────────────────── */
+    #about { background: transparent; }
+    .about-label { background: rgba(78,205,196,.12); color: #2a9d97; }
+    .about-layout {
       display: grid;
-      gap: 18px;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px 64px;
+      align-items: start;
     }
-
-    .summary-card dt {
-      margin-bottom: 6px;
-      color: var(--muted);
-      font-size: 0.84rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .summary-card dd {
-      margin: 0;
-      font-size: 1.12rem;
-      font-weight: 600;
-      line-height: 1.4;
-    }
-
-    .section-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-      gap: 24px;
-      margin-bottom: 24px;
-    }
-
-    .apps-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 24px;
-    }
-
-    .app-card {
-      padding: 18px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.5);
-    }
-
-    .app-card h3 {
-      margin-bottom: 10px;
-      font-size: 1.25rem;
-    }
-
-    .app-card p {
-      font-size: 0.96rem;
-    }
-
-    .stack {
-      display: grid;
-      gap: 24px;
-    }
-
-    .info-list {
+    .about-text { color: var(--muted); font-size: 1.05rem; line-height: 1.8; }
+    .value-cards {
       display: grid;
       gap: 16px;
-      margin-top: 18px;
     }
-
-    .info-item {
-      padding: 16px 18px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.56);
+    .value-card {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      padding: 22px 24px;
+      border-radius: var(--r-lg);
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-bdr);
+      box-shadow: 0 2px 12px rgba(0,0,0,.05);
+      transition: transform .2s, box-shadow .2s;
     }
+    .value-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,.09); }
+    .value-icon {
+      width: 46px; height: 46px;
+      border-radius: var(--r-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .value-icon.coral  { background: rgba(255,107,107,.12); }
+    .value-icon.teal   { background: rgba(78,205,196,.12); }
+    .value-icon.yellow { background: rgba(255,230,109,.18); }
+    .value-title {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+    .value-desc { font-size: .92rem; color: var(--muted); line-height: 1.55; }
 
-    .info-label {
-      display: block;
-      margin-bottom: 6px;
-      color: var(--muted);
-      font-size: 0.82rem;
+    /* ── Apps ───────────────────────────────────────────── */
+    #apps { background: transparent; }
+    .apps-label { background: rgba(255,107,107,.1); color: var(--coral-dk); }
+    .apps-header { margin-bottom: 40px; }
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .app-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--r-lg);
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-bdr);
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(0,0,0,.06);
+      transition: transform .22s, box-shadow .22s;
+    }
+    .app-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 16px 48px rgba(0,0,0,.13);
+    }
+    .app-icon-wrap {
+      width: 72px; height: 72px;
+      border-radius: 18px;
+      overflow: hidden;
+      flex-shrink: 0;
+      margin-bottom: 16px;
+      border: 1px solid var(--card-bdr);
+    }
+    .app-icon-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .app-icon-fallback {
+      width: 100%; height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.8rem;
+      color: #fff;
+    }
+    .app-body { padding: 24px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+    .app-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: .78rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      letter-spacing: .04em;
+      width: fit-content;
     }
+    .badge-game        { background: rgba(167,139,250,.15); color: #7c5cbf; }
+    .badge-utility     { background: rgba(78,205,196,.15);  color: #2a9d97; }
+    .badge-creative    { background: rgba(255,230,109,.2);  color: #b08a00; }
+    .badge-productivity{ background: rgba(255,107,107,.12); color: var(--coral-dk); }
 
-    .support-mail {
-      color: var(--accent-dark);
+    .app-name {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -.01em;
+    }
+    .app-desc { font-size: .93rem; color: var(--muted); line-height: 1.6; flex: 1; }
+    .app-footer { padding: 0 24px 22px; }
+    .app-store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: #000;
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
       font-weight: 700;
-      text-decoration: none;
+      font-size: .9rem;
+      transition: background .15s, transform .15s;
     }
+    .app-store-btn:hover { background: #1c1c1e; transform: scale(1.03); }
 
-    .support-mail:hover,
-    .support-mail:focus-visible {
-      text-decoration: underline;
-    }
-
-    footer {
-      padding: 8px 6px 0;
-      color: var(--muted);
-      font-size: 0.95rem;
+    /* ── Contact ────────────────────────────────────────── */
+    #contact {
       text-align: center;
     }
+    .contact-label { background: rgba(167,139,250,.12); color: #6d4bc7; }
+    .contact-card {
+      margin: 40px auto 0;
+      max-width: 560px;
+      padding: 48px 40px;
+      border-radius: var(--r-lg);
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-bdr);
+      box-shadow: 0 4px 32px rgba(0,0,0,.07);
+    }
+    .contact-intro {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+    .contact-items { display: grid; gap: 16px; }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: var(--r-md);
+      background: var(--bg);
+      border: 1px solid var(--card-bdr);
+      text-align: left;
+    }
+    .contact-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      width: 44px; height: 44px;
+      border-radius: var(--r-sm);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .contact-label-small {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .contact-val {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      word-break: break-all;
+    }
+    .contact-val a { color: var(--coral-dk); }
+    .contact-val a:hover { text-decoration: underline; }
 
-    @media (max-width: 900px) {
-      .hero,
-      .section-grid {
-        grid-template-columns: 1fr;
-      }
+    /* ── Footer ─────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--card-bdr);
+      padding: 32px 0;
+      text-align: center;
+    }
+    .footer-inner {
+      width: min(calc(100% - 32px), var(--max-w));
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+    .footer-logo {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+    .footer-copy {
+      font-size: .88rem;
+      color: var(--muted);
+    }
+    .footer-disclaimer {
+      font-size: .78rem;
+      color: var(--muted);
+      opacity: .7;
+    }
+    .footer-links { display: flex; gap: 20px; font-size: .88rem; }
+    .footer-links a { color: var(--muted); transition: color .15s; }
+    .footer-links a:hover { color: var(--text); }
 
-      .hero-copy {
-        padding: 32px 28px;
-      }
+    /* ── Scroll reveal ──────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
 
-      h1 {
-        max-width: none;
-      }
+    /* ── Responsive ─────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .apps-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-layout { grid-template-columns: 1fr; gap: 36px; }
     }
 
     @media (max-width: 640px) {
-      .page-shell {
-        width: min(calc(100% - 20px), var(--content-width));
-        margin: 10px auto;
-        padding: 14px;
-        border-radius: 24px;
-      }
-
-      .topbar {
-        margin-bottom: 20px;
-      }
-
-      .panel,
-      .hero-copy {
-        padding: 22px;
-      }
-
-      .apps-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-actions {
-        flex-direction: column;
-      }
-
-      .button {
-        width: 100%;
-      }
+      section { padding: 56px 0; }
+      #hero { padding: 40px 0 60px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .apps-grid { grid-template-columns: 1fr; }
+      .contact-card { padding: 32px 24px; }
     }
   </style>
 </head>
 <body>
-  <main class="page-shell">
-    <div class="topbar">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>Valer Tecnologia LTDA</span>
-      </div>
+
+  <!-- ── Navigation ──────────────────────────────────────── -->
+  <nav id="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" aria-label="Valer Tecnologia home">
+        <span class="nav-logo-dot" aria-hidden="true"></span>
+        Valer Tecnologia
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#apps">Our Apps</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="hamburger" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
+    <ul class="mobile-menu" id="mobile-menu" role="list">
+      <li><a href="#about">About</a></li>
+      <li><a href="#apps">Our Apps</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
 
-    <section class="hero">
-      <article class="panel hero-copy">
-        <div class="eyebrow">Official company website</div>
-        <h1>Mobile apps built with clarity and care.</h1>
-        <p>
-          Valer Tecnologia LTDA is a Brazilian technology company focused on
-          creating mobile applications and digital products. This page serves as
-          the official public presence of the organization and the publisher
-          information hub for our apps.
-        </p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#apps">View our apps</a>
-          <a class="button button-secondary" href="#contact">Contact support</a>
-        </div>
-      </article>
-
-      <aside class="panel summary-card" aria-label="Company summary">
-        <div>
-          <h2>Organization details</h2>
-          <p>
-            Public information for users, partners, and platform verification.
+  <main>
+    <!-- ── Hero ──────────────────────────────────────────── -->
+    <section id="hero" aria-label="Hero">
+      <div class="hero-bg-icons" aria-hidden="true">
+        <span>🎮</span>
+        <span>📱</span>
+        <span>🎨</span>
+        <span>⚙️</span>
+        <span>🃏</span>
+        <span>📍</span>
+      </div>
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-eyebrow">Made in Brazil</div>
+          <h1 class="hero-h1">Apps that people <span class="highlight">love to use</span></h1>
+          <p class="hero-sub">
+            We build iOS apps across games, productivity, and everyday utilities —
+            crafted with care in Brazil.
           </p>
+          <a href="#apps" class="hero-cta">
+            View Our Apps
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+          </a>
         </div>
-        <dl>
-          <div>
-            <dt>Legal entity</dt>
-            <dd>Valer Tecnologia LTDA</dd>
-          </div>
-          <div>
-            <dt>Country</dt>
-            <dd>Brazil</dd>
-          </div>
-          <div>
-            <dt>Focus</dt>
-            <dd>Mobile applications and digital products</dd>
-          </div>
-        </dl>
-      </aside>
-    </section>
-
-    <section class="section-grid">
-      <article class="panel" id="apps">
-        <h2>Our apps</h2>
-        <p>
-          We publish practical mobile experiences for everyday use, entertainment,
-          and creativity on the App Store.
-        </p>
-        <div class="apps-grid">
-          <article class="app-card">
-            <h3>Truco Counter</h3>
-            <p>Scorekeeping support for Truco matches.</p>
-          </article>
-          <article class="app-card">
-            <h3>Buraco Counter</h3>
-            <p>Simple score tracking for Buraco games.</p>
-          </article>
-          <article class="app-card">
-            <h3>GeoCloser</h3>
-            <p>A location-focused app designed for useful everyday interactions.</p>
-          </article>
-          <article class="app-card">
-            <h3>Musical Brush</h3>
-            <p>An interactive creative experience combining sound and drawing.</p>
-          </article>
-        </div>
-      </article>
-
-      <div class="stack">
-        <section class="panel" id="contact">
-          <h2>Support & contact</h2>
-          <p>
-            For app support, business inquiries, or organization-related questions,
-            please reach out by email.
-          </p>
-          <div class="info-list">
-            <div class="info-item">
-              <span class="info-label">Email</span>
-              <a class="support-mail" href="mailto:rvaler93@gmail.com">rvaler93@gmail.com</a>
-            </div>
-          </div>
-        </section>
-
-        <section class="panel">
-          <h2>About the company</h2>
-          <p>
-            Valer Tecnologia LTDA develops digital products with an emphasis on
-            usability, reliability, and straightforward user experiences.
-          </p>
-          <div class="info-list">
-            <div class="info-item">
-              <span class="info-label">Company name</span>
-              Valer Tecnologia LTDA
-            </div>
-            <div class="info-item">
-              <span class="info-label">Location</span>
-              Brazil
-            </div>
-          </div>
-        </section>
       </div>
     </section>
 
-    <footer>
-      Valer Tecnologia LTDA. Official company and app publisher information.
-    </footer>
+    <!-- ── About ─────────────────────────────────────────── -->
+    <section id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label about-label">About Us</div>
+          <h2 class="section-heading" id="about-heading">Who we are</h2>
+        </div>
+        <div class="about-layout">
+          <div class="reveal" style="transition-delay:.1s">
+            <p class="about-text">
+              Valer Tecnologia LTDA is a Brazilian software company dedicated to creating
+              high-quality iOS applications. From casual card game counters to creative tools
+              and location-based utilities, we build diverse experiences for everyday users.
+              All our apps are designed with simplicity, polish, and usability in mind.
+            </p>
+          </div>
+          <div class="value-cards">
+            <div class="value-card reveal" style="transition-delay:.15s">
+              <div class="value-icon coral" aria-hidden="true">🎮</div>
+              <div>
+                <div class="value-title">Games &amp; Entertainment</div>
+                <p class="value-desc">Fun apps for downtime and social play.</p>
+              </div>
+            </div>
+            <div class="value-card reveal" style="transition-delay:.25s">
+              <div class="value-icon teal" aria-hidden="true">🛠</div>
+              <div>
+                <div class="value-title">Productivity Tools</div>
+                <p class="value-desc">Utilities that make daily tasks easier.</p>
+              </div>
+            </div>
+            <div class="value-card reveal" style="transition-delay:.35s">
+              <div class="value-icon yellow" aria-hidden="true">🇧🇷</div>
+              <div>
+                <div class="value-title">Made in Brazil</div>
+                <p class="value-desc">Built with local context, global quality.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Apps ──────────────────────────────────────────── -->
+    <section id="apps" aria-labelledby="apps-heading">
+      <div class="container">
+        <div class="apps-header reveal">
+          <div class="section-label apps-label">Our Apps</div>
+          <h2 class="section-heading" id="apps-heading">Published on the App Store</h2>
+          <p class="section-sub">Five apps across different categories, each crafted with care for everyday iOS users.</p>
+        </div>
+        <div class="apps-grid">
+
+          <!-- GeoCloser -->
+          <article class="app-card reveal" style="transition-delay:.05s">
+            <div class="app-body">
+              <div class="app-badge badge-game">🎮 Game</div>
+              <div class="app-icon-wrap">
+                <img
+                  src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/3b/0b/9c/3b0b9c3e-4f01-d43f-edc5-4cd03483bb65/Placeholder.mill/1200x630wa.jpg"
+                  alt="GeoCloser app icon"
+                  loading="lazy"
+                  onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+                />
+                <div class="app-icon-fallback" style="display:none;background:#4ECDC4">G</div>
+              </div>
+              <div class="app-name">GeoCloser</div>
+              <p class="app-desc">Discover who and what is close to you — a location-based utility for smarter everyday connections.</p>
+            </div>
+            <div class="app-footer">
+              <a href="https://apps.apple.com/br/app/geocloser/id6763169814" target="_blank" rel="noopener" class="app-store-btn" aria-label="View GeoCloser on the App Store">
+                <svg width="14" height="17" viewBox="0 0 14 17" fill="currentColor" aria-hidden="true"><path d="M13.42 12.87c-.28.63-.61 1.21-1 1.74-.52.74-.95 1.26-1.28 1.54-.51.47-1.06.71-1.65.72-.42 0-.93-.12-1.52-.36-.59-.24-1.13-.36-1.63-.36-.52 0-1.08.12-1.68.36-.6.24-1.08.37-1.46.38-.57.02-1.13-.23-1.68-.75-.36-.3-.81-.84-1.34-1.6C.62 13.75.2 12.9.01 12c-.2-.96-.3-1.89-.3-2.78 0-1.03.22-1.92.67-2.67A3.93 3.93 0 0 1 1.8 5.1a3.77 3.77 0 0 1 1.9-.54c.44 0 1.01.14 1.72.4.71.27 1.17.4 1.37.4.15 0 .66-.16 1.52-.47.82-.29 1.5-.41 2.07-.36 1.53.12 2.68.72 3.44 1.8-1.37.83-2.04 1.99-2.03 3.47.01 1.16.43 2.12 1.27 2.88.38.36.8.63 1.28.83-.1.3-.21.58-.32.86ZM10.21.34c0 .9-.33 1.75-.98 2.53-.79.92-1.74 1.45-2.77 1.37a2.8 2.8 0 0 1-.02-.34c0-.87.38-1.8 1.05-2.56A3.87 3.87 0 0 1 8.77.28 3.7 3.7 0 0 1 10.19 0c.01.11.02.23.02.34Z"/></svg>
+                View on App Store
+              </a>
+            </div>
+          </article>
+
+          <!-- Musical Brush -->
+          <article class="app-card reveal" style="transition-delay:.1s">
+            <div class="app-body">
+              <div class="app-badge badge-creative">🎨 Creative</div>
+              <div class="app-icon-wrap">
+                <img
+                  src="https://is1-ssl.mzstatic.com/image/thumb/Purple113/v4/40/58/33/405833f6-8518-4a97-9271-dbc5417b8bfa/AppIcon-0-1x_U007emarketing-0-0-GLES2_U002c0-512MB-sRGB-0-0-0-85-220-0-0-0-10.png/1200x630wa.jpg"
+                  alt="Musical Brush app icon"
+                  loading="lazy"
+                  onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+                />
+                <div class="app-icon-fallback" style="display:none;background:#FFE66D;color:#1A1A2E">M</div>
+              </div>
+              <div class="app-name">Musical Brush</div>
+              <p class="app-desc">Paint with sound — an interactive canvas where every stroke creates a unique musical note.</p>
+            </div>
+            <div class="app-footer">
+              <a href="https://apps.apple.com/br/app/musical-brush/id1440590190" target="_blank" rel="noopener" class="app-store-btn" aria-label="View Musical Brush on the App Store">
+                <svg width="14" height="17" viewBox="0 0 14 17" fill="currentColor" aria-hidden="true"><path d="M13.42 12.87c-.28.63-.61 1.21-1 1.74-.52.74-.95 1.26-1.28 1.54-.51.47-1.06.71-1.65.72-.42 0-.93-.12-1.52-.36-.59-.24-1.13-.36-1.63-.36-.52 0-1.08.12-1.68.36-.6.24-1.08.37-1.46.38-.57.02-1.13-.23-1.68-.75-.36-.3-.81-.84-1.34-1.6C.62 13.75.2 12.9.01 12c-.2-.96-.3-1.89-.3-2.78 0-1.03.22-1.92.67-2.67A3.93 3.93 0 0 1 1.8 5.1a3.77 3.77 0 0 1 1.9-.54c.44 0 1.01.14 1.72.4.71.27 1.17.4 1.37.4.15 0 .66-.16 1.52-.47.82-.29 1.5-.41 2.07-.36 1.53.12 2.68.72 3.44 1.8-1.37.83-2.04 1.99-2.03 3.47.01 1.16.43 2.12 1.27 2.88.38.36.8.63 1.28.83-.1.3-.21.58-.32.86ZM10.21.34c0 .9-.33 1.75-.98 2.53-.79.92-1.74 1.45-2.77 1.37a2.8 2.8 0 0 1-.02-.34c0-.87.38-1.8 1.05-2.56A3.87 3.87 0 0 1 8.77.28 3.7 3.7 0 0 1 10.19 0c.01.11.02.23.02.34Z"/></svg>
+                View on App Store
+              </a>
+            </div>
+          </article>
+
+          <!-- Truco Counter -->
+          <article class="app-card reveal" style="transition-delay:.15s">
+            <div class="app-body">
+              <div class="app-badge badge-utility">⚙️ Utility</div>
+              <div class="app-icon-wrap">
+                <img
+                  src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/35/81/7c/35817c2c-0a1f-c8eb-753e-7707130fe063/Placeholder.mill/1200x630wa.jpg"
+                  alt="Truco Counter app icon"
+                  loading="lazy"
+                  onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+                />
+                <div class="app-icon-fallback" style="display:none;background:#A78BFA">T</div>
+              </div>
+              <div class="app-name">Truco Counter</div>
+              <p class="app-desc">The perfect scorekeeping companion for Truco — Brazil's most beloved card game.</p>
+            </div>
+            <div class="app-footer">
+              <a href="https://apps.apple.com/br/app/truco-counter/id987591031" target="_blank" rel="noopener" class="app-store-btn" aria-label="View Truco Counter on the App Store">
+                <svg width="14" height="17" viewBox="0 0 14 17" fill="currentColor" aria-hidden="true"><path d="M13.42 12.87c-.28.63-.61 1.21-1 1.74-.52.74-.95 1.26-1.28 1.54-.51.47-1.06.71-1.65.72-.42 0-.93-.12-1.52-.36-.59-.24-1.13-.36-1.63-.36-.52 0-1.08.12-1.68.36-.6.24-1.08.37-1.46.38-.57.02-1.13-.23-1.68-.75-.36-.3-.81-.84-1.34-1.6C.62 13.75.2 12.9.01 12c-.2-.96-.3-1.89-.3-2.78 0-1.03.22-1.92.67-2.67A3.93 3.93 0 0 1 1.8 5.1a3.77 3.77 0 0 1 1.9-.54c.44 0 1.01.14 1.72.4.71.27 1.17.4 1.37.4.15 0 .66-.16 1.52-.47.82-.29 1.5-.41 2.07-.36 1.53.12 2.68.72 3.44 1.8-1.37.83-2.04 1.99-2.03 3.47.01 1.16.43 2.12 1.27 2.88.38.36.8.63 1.28.83-.1.3-.21.58-.32.86ZM10.21.34c0 .9-.33 1.75-.98 2.53-.79.92-1.74 1.45-2.77 1.37a2.8 2.8 0 0 1-.02-.34c0-.87.38-1.8 1.05-2.56A3.87 3.87 0 0 1 8.77.28 3.7 3.7 0 0 1 10.19 0c.01.11.02.23.02.34Z"/></svg>
+                View on App Store
+              </a>
+            </div>
+          </article>
+
+          <!-- Buraco Counter -->
+          <article class="app-card reveal" style="transition-delay:.2s">
+            <div class="app-body">
+              <div class="app-badge badge-utility">⚙️ Utility</div>
+              <div class="app-icon-wrap">
+                <img
+                  src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/42/8c/65/428c65e6-28d7-e536-efc3-27fc1e661b7d/Placeholder.mill/1200x630wa.jpg"
+                  alt="Buraco Counter app icon"
+                  loading="lazy"
+                  onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+                />
+                <div class="app-icon-fallback" style="display:none;background:#FF6B6B">B</div>
+              </div>
+              <div class="app-name">Buraco Counter</div>
+              <p class="app-desc">Simple, fast score tracking for Buraco — keep the game flowing with zero hassle.</p>
+            </div>
+            <div class="app-footer">
+              <a href="https://apps.apple.com/br/app/buraco-counter/id1192724312" target="_blank" rel="noopener" class="app-store-btn" aria-label="View Buraco Counter on the App Store">
+                <svg width="14" height="17" viewBox="0 0 14 17" fill="currentColor" aria-hidden="true"><path d="M13.42 12.87c-.28.63-.61 1.21-1 1.74-.52.74-.95 1.26-1.28 1.54-.51.47-1.06.71-1.65.72-.42 0-.93-.12-1.52-.36-.59-.24-1.13-.36-1.63-.36-.52 0-1.08.12-1.68.36-.6.24-1.08.37-1.46.38-.57.02-1.13-.23-1.68-.75-.36-.3-.81-.84-1.34-1.6C.62 13.75.2 12.9.01 12c-.2-.96-.3-1.89-.3-2.78 0-1.03.22-1.92.67-2.67A3.93 3.93 0 0 1 1.8 5.1a3.77 3.77 0 0 1 1.9-.54c.44 0 1.01.14 1.72.4.71.27 1.17.4 1.37.4.15 0 .66-.16 1.52-.47.82-.29 1.5-.41 2.07-.36 1.53.12 2.68.72 3.44 1.8-1.37.83-2.04 1.99-2.03 3.47.01 1.16.43 2.12 1.27 2.88.38.36.8.63 1.28.83-.1.3-.21.58-.32.86ZM10.21.34c0 .9-.33 1.75-.98 2.53-.79.92-1.74 1.45-2.77 1.37a2.8 2.8 0 0 1-.02-.34c0-.87.38-1.8 1.05-2.56A3.87 3.87 0 0 1 8.77.28 3.7 3.7 0 0 1 10.19 0c.01.11.02.23.02.34Z"/></svg>
+                View on App Store
+              </a>
+            </div>
+          </article>
+
+          <!-- Text Wise -->
+          <article class="app-card reveal" style="transition-delay:.25s">
+            <div class="app-body">
+              <div class="app-badge badge-productivity">📝 Productivity</div>
+              <div class="app-icon-wrap">
+                <img
+                  src="https://is1-ssl.mzstatic.com/image/thumb/Purple125/v4/4a/fd/1c/4afd1cce-c404-3953-a1b8-25722899f991/AppIcon-1x_U007emarketing-0-7-0-85-220.png/1200x630wa.jpg"
+                  alt="Text Wise app icon"
+                  loading="lazy"
+                  onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+                />
+                <div class="app-icon-fallback" style="display:none;background:#4ECDC4">W</div>
+              </div>
+              <div class="app-name">Text Wise</div>
+              <p class="app-desc">Work smarter with text — a focused writing and editing tool designed to boost your daily productivity.</p>
+            </div>
+            <div class="app-footer">
+              <a href="https://apps.apple.com/br/app/text-wise/id1588809598" target="_blank" rel="noopener" class="app-store-btn" aria-label="View Text Wise on the App Store">
+                <svg width="14" height="17" viewBox="0 0 14 17" fill="currentColor" aria-hidden="true"><path d="M13.42 12.87c-.28.63-.61 1.21-1 1.74-.52.74-.95 1.26-1.28 1.54-.51.47-1.06.71-1.65.72-.42 0-.93-.12-1.52-.36-.59-.24-1.13-.36-1.63-.36-.52 0-1.08.12-1.68.36-.6.24-1.08.37-1.46.38-.57.02-1.13-.23-1.68-.75-.36-.3-.81-.84-1.34-1.6C.62 13.75.2 12.9.01 12c-.2-.96-.3-1.89-.3-2.78 0-1.03.22-1.92.67-2.67A3.93 3.93 0 0 1 1.8 5.1a3.77 3.77 0 0 1 1.9-.54c.44 0 1.01.14 1.72.4.71.27 1.17.4 1.37.4.15 0 .66-.16 1.52-.47.82-.29 1.5-.41 2.07-.36 1.53.12 2.68.72 3.44 1.8-1.37.83-2.04 1.99-2.03 3.47.01 1.16.43 2.12 1.27 2.88.38.36.8.63 1.28.83-.1.3-.21.58-.32.86ZM10.21.34c0 .9-.33 1.75-.98 2.53-.79.92-1.74 1.45-2.77 1.37a2.8 2.8 0 0 1-.02-.34c0-.87.38-1.8 1.05-2.56A3.87 3.87 0 0 1 8.77.28 3.7 3.7 0 0 1 10.19 0c.01.11.02.23.02.34Z"/></svg>
+                View on App Store
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Contact ────────────────────────────────────────── -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label contact-label">Get in Touch</div>
+          <h2 class="section-heading" id="contact-heading">We'd love to hear from you</h2>
+        </div>
+        <div class="contact-card reveal" style="transition-delay:.1s">
+          <p class="contact-intro">
+            Have a question or feedback about one of our apps? We'd love to hear from you.
+          </p>
+          <div class="contact-items">
+            <div class="contact-item">
+              <div class="contact-icon" style="background:rgba(255,107,107,.1)" aria-hidden="true">📧</div>
+              <div>
+                <div class="contact-label-small">Email</div>
+                <div class="contact-val"><a href="mailto:rafael.valer@valertecnologia.com.br">rafael.valer@valertecnologia.com.br</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- ── Footer ──────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Valer Tecnologia</div>
+      <p class="footer-copy">© 2025 Valer Tecnologia LTDA. All rights reserved.</p>
+      <p class="footer-disclaimer">Apple and the Apple logo are trademarks of Apple Inc.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Sticky nav
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // Hamburger
+    const hamburger = document.querySelector('.hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    hamburger.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', open);
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
 </body>
 </html>
